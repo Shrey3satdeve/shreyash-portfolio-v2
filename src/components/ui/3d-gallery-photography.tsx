@@ -345,8 +345,7 @@ function GalleryScene({
         const imageAdvance =
             totalImages > 0 ? visibleCount % totalImages || totalImages : 0;
         const totalRange = depthRange;
-        const halfRange = totalRange / 2;
-
+        
         planesData.current.forEach((plane, i) => {
             let newZ = plane.z + scrollVelocity * delta * 10;
             let wrapsForward = 0;
@@ -472,7 +471,7 @@ function GalleryScene({
                     <ImagePlane
                         key={plane.index}
                         texture={texture}
-                        position={[plane.x, plane.y, worldZ]} // Position planes relative to camera center
+                        position={[plane.x, plane.y, plane.z]} // Position planes relative to camera center
                         scale={scale}
                         material={material}
                     />
