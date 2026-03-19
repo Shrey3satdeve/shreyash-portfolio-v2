@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
 import greyadsLogo from '../assets/greyads.png';
 import medzLogo from '../assets/medz.png';
 import skillifyLogo from '../assets/skillify.png';
@@ -77,36 +77,36 @@ export default function FeaturedProjects() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30">
-            <div ref={headerRef} className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24">
-                <div>
-                    <p className="text-gray-400 uppercase tracking-widest text-sm mb-4 font-semibold">Selected Work</p>
-                    <h2 className="text-5xl md:text-7xl font-bold italic font-serif tracking-tight">Featured<br />Projects</h2>
+        <section ref={sectionRef} id="projects" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30">
+            <div ref={headerRef} className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-6">
+                <div className="w-full">
+                    <p className="text-gray-400 uppercase tracking-widest text-xs md:text-sm mb-4 font-semibold">Selected Work</p>
+                    <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold italic font-serif tracking-tight leading-tight">Featured<br />Projects</h2>
                 </div>
-                <button className="interactable mt-8 md:mt-0 group flex items-center gap-3 text-lg border-b border-white pb-1 hover:text-gray-300 transition-colors">
+                <button className="interactable group flex items-center gap-3 text-base md:text-lg border-b border-white pb-1 hover:text-gray-300 transition-colors whitespace-nowrap">
                     View All Work
-                    <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </button>
             </div>
 
             <div ref={projectsRef} className="flex flex-col gap-16 md:gap-32">
                 {projects.map((project, index) => (
-                    <div key={project.id} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-col-reverse lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-center group interactable cursor-pointer`}>
-                        <div className="w-full lg:w-3/5 overflow-hidden rounded-xl">
+                    <div key={project.id} className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-start lg:items-center group interactable cursor-pointer`}>
+                        <div className="w-full lg:w-3/5 overflow-hidden rounded-xl aspect-[4/3] md:aspect-video">
                             <img
                                 src={project.image}
                                 alt={project.title}
-                                className="w-full h-[400px] md:h-[600px] object-cover transition-transform duration-700 group-hover:scale-105"
+                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                         </div>
                         <div className="w-full lg:w-2/5 flex flex-col justify-center">
                             <div className="flex justify-between items-center mb-6">
-                                <span className="text-gray-400 tracking-wider text-sm">{project.category}</span>
-                                <span className="text-gray-500 font-serif italic">{project.year}</span>
+                                <span className="text-gray-400 tracking-wider text-xs md:text-sm">{project.category}</span>
+                                <span className="text-gray-500 font-serif italic text-sm">{project.year}</span>
                             </div>
-                            <h3 className="text-4xl md:text-5xl font-bold mb-6 group-hover:text-gray-300 transition-colors">{project.title}</h3>
-                            <button className="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
-                                <ArrowUpRight className="w-6 h-6" />
+                            <h3 className="text-3xl md:text-5xl font-bold mb-6 group-hover:text-gray-300 transition-colors leading-tight">{project.title}</h3>
+                            <button className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                                <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6" />
                             </button>
                         </div>
                     </div>

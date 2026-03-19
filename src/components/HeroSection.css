@@ -8,7 +8,7 @@
     z-index: 0; 
 }
 
-canvas {
+#hero-canvas {
     width: 100%;
     height: 100%;
     display: block;
@@ -50,6 +50,8 @@ canvas {
 .text-container {
     text-align: right;
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8); 
+    padding: 1rem;
+    border-radius: 12px;
 }
 
 .text-container h2 {
@@ -75,12 +77,22 @@ canvas {
 
 @media (max-width: 768px) {
     .text-container {
-        padding: 2rem;
+        padding: 1.5rem;
         max-width: 100%;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
     
     .text-container h2 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .text-container p {
+        font-size: 1rem;
     }
     
     .sequence-section {
@@ -90,6 +102,13 @@ canvas {
     .fixed-text-container {
         width: 90vw;
         right: 5vw;
+        bottom: 20vh;
+    }
+
+    .fixed-text {
+        right: 0;
+        left: 0;
+        margin: 0 auto;
     }
 }
 
