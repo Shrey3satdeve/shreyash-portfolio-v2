@@ -30,11 +30,24 @@ export function initSmoothScroll() {
     };
 }
 
-/** Smoothly scrolls to an in-page anchor such as "#projects". */
-export function scrollToHash(hash: string) {
+/**
+ * Smoothly scrolls to an in-page anchor such as "#projects".
+ * If the anchor is not on this page (e.g. we are on a case study), go home first.
+ */
+export function scrollToHash(hash: string, immediate = false) {
     const el = document.querySelector<HTMLElement>(hash);
-    if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: 0 });
-    else el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
-    history.replaceState(null, "", hash);
+    if (!el) {
+        if (window.location.pathname !== "/") import("./router").then(({ navigate }) => navigate("/" + hash));
+        return;
+    }
+    lenis?.resize(); // page height may have just changed (route change)
+    if (lenis) lenis.scrollTo(el, { offset: 0, immediate, force: true });
+    else el.scrollIntoView({ behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
+    history.replaceState(null, "", window.location.pathname + hash);
+}
+
+export function scrollToTop(immediate = false) {
+    lenis?.resize();
+    if (lenis) lenis.scrollTo(0, { immediate, force: true });
+    else window.scrollTo({ top: 0, behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
 }

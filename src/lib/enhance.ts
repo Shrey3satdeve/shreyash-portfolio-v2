@@ -39,12 +39,12 @@ function splitWords(el: HTMLElement) {
  *  - project images open with a clip-path wipe and subtle parallax
  *  - primary buttons are "magnetic" on desktop
  */
-export function initEnhancements() {
-    if (prefersReducedMotion()) return () => {};
+export function initEnhancements(scope: ParentNode | null = document, headings = "main h2:not(.sr-only), footer h2, main h1") {
+    if (prefersReducedMotion() || !scope) return () => {};
     const cleanups: (() => void)[] = [];
 
     const ctx = gsap.context(() => {
-        document.querySelectorAll<HTMLElement>("main h2:not(.sr-only), footer h2").forEach((h) => {
+        scope.querySelectorAll<HTMLElement>(headings).forEach((h) => {
             const words = splitWords(h);
             gsap.from(words, {
                 yPercent: 110,
@@ -56,7 +56,7 @@ export function initEnhancements() {
             });
         });
 
-        document.querySelectorAll<HTMLElement>("[data-reveal-img]").forEach((wrap) => {
+        scope.querySelectorAll<HTMLElement>("[data-reveal-img]").forEach((wrap) => {
             const img = wrap.querySelector("img");
             gsap.fromTo(
                 wrap,
@@ -72,7 +72,7 @@ export function initEnhancements() {
     cleanups.push(() => ctx.revert());
 
     if (!isCoarsePointer()) {
-        document.querySelectorAll<HTMLElement>(".magnetic, .btn-primary, .btn-ghost, .nav-cta").forEach((el) => {
+        scope.querySelectorAll<HTMLElement>(".magnetic, .btn-primary, .btn-ghost, .nav-cta").forEach((el) => {
             const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
             const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
             const move = (e: MouseEvent) => {

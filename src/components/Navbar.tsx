@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { scrollToHash } from '../lib/motion';
+import { navigate } from '../lib/router';
 import './Navbar.css';
 
 const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'Services', href: '/#services' },
+    { name: 'Projects', href: '/#projects' },
+    { name: 'Experience', href: '/#experience' },
+    { name: 'Contact', href: '/#contact' },
 ];
 
 export default function Navbar() {
@@ -28,13 +28,13 @@ export default function Navbar() {
     const go = (href: string) => (e: React.MouseEvent) => {
         e.preventDefault();
         setIsOpen(false);
-        scrollToHash(href);
+        navigate(href);
     };
 
     return (
         <nav aria-label="Main" className={`navbar ${isScrolled ? 'scrolled' : ''} ${isOpen ? 'open' : ''}`}>
             <div className="navbar-container">
-                <a href="#home" onClick={go('#home')} className="logo interactable" aria-label="Shreyash Satadeve, back to top">
+                <a href="/" onClick={go('/')} className="logo interactable" aria-label="Shreyash Satadeve, back to top">
                     <span className="logo-text">SHREYASH</span>
                 </a>
 
@@ -45,7 +45,7 @@ export default function Navbar() {
                             {link.name}
                         </a>
                     ))}
-                    <a href="#contact" onClick={go('#contact')} className="nav-cta interactable">Hire me</a>
+                    <a href="/#contact" onClick={go('/#contact')} className="nav-cta interactable">Hire me</a>
                 </div>
 
                 {/* Mobile Menu Toggle */}

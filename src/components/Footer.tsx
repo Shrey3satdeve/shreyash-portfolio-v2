@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { scrollToHash } from '../lib/motion';
+import { scrollToTop } from '../lib/motion';
 
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
 
     // heading reveal is handled site-wide in src/lib/enhance.ts
 
-    const scrollToTop = () => scrollToHash('#home');
+    const toTop = () => scrollToTop();
 
     return (
         <footer ref={footerRef} id="contact" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30 overflow-hidden rounded-t-[3rem] border-t border-gray-900">
@@ -40,7 +40,7 @@ export default function Footer() {
 
                 <div className="flex items-center gap-8">
                     <p className="text-gray-500 text-sm">© {new Date().getFullYear()} Shreyash Satadeve. All rights reserved.</p>
-                    <button onClick={scrollToTop} className="interactable text-gray-400 hover:text-white transition-colors text-sm font-semibold uppercase tracking-wider hidden md:block">
+                    <button onClick={toTop} className="interactable text-gray-400 hover:text-white transition-colors text-sm font-semibold uppercase tracking-wider hidden md:block">
                         Back to Top ↑
                     </button>
                 </div>
