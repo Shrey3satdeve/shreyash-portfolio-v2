@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { navigate } from '../lib/router';
 import './Navbar.css';
 
 const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Qualifications', href: '#qualifications' },
-    { name: 'Experience', href: '#experience' },
+    { name: 'Home', href: '/' },
+    { name: 'Services', href: '/#services' },
+    { name: 'Projects', href: '/#projects' },
+    { name: 'Experience', href: '/#experience' },
+    { name: 'Contact', href: '/#contact' },
 ];
 
 export default function Navbar() {
@@ -17,30 +19,37 @@ export default function Navbar() {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50);
         };
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
+    const go = (href: string) => (e: React.MouseEvent) => {
+        e.preventDefault();
+        setIsOpen(false);
+        navigate(href);
+    };
+
     return (
-        <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isOpen ? 'open' : ''}`}>
+        <nav aria-label="Main" className={`navbar ${isScrolled ? 'scrolled' : ''} ${isOpen ? 'open' : ''}`}>
             <div className="navbar-container">
-                <div className="logo">
+                <a href="/" onClick={go('/')} className="logo interactable" aria-label="Shreyash Satadeve, back to top">
                     <span className="logo-text">SHREYASH</span>
-                </div>
+                </a>
 
                 {/* Desktop Menu */}
                 <div className="desktop-menu">
                     {navLinks.map((link) => (
-                        <a key={link.name} href={link.href} className="nav-link">
+                        <a key={link.name} href={link.href} onClick={go(link.href)} className="nav-link">
                             {link.name}
                         </a>
                     ))}
+                    <a href="/#contact" onClick={go('/#contact')} className="nav-cta interactable">Hire me</a>
                 </div>
 
                 {/* Mobile Menu Toggle */}
-                <button className="mobile-menu-toggle" onClick={toggleMenu} aria-label="Toggle menu">
+                <button className="mobile-menu-toggle" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={isOpen}>
                     {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </button>
             </div>
@@ -52,7 +61,7 @@ export default function Navbar() {
                         key={link.name} 
                         href={link.href} 
                         className="mobile-nav-link"
-                        onClick={() => setIsOpen(false)}
+                        onClick={go(link.href)}
                     >
                         {link.name}
                     </a>

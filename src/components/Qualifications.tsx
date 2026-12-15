@@ -76,15 +76,15 @@ export default function Qualifications() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="py-24 px-6 md:px-12 lg:px-24 bg-[#050505] text-white w-full relative z-30">
+        <section ref={sectionRef} id="qualifications" aria-labelledby="qual-title" className="py-24 px-6 md:px-12 lg:px-24 bg-[#050505] text-white w-full relative z-30">
             <div className="text-center mb-16 md:mb-24 qual-header">
                 <p className="text-gray-400 uppercase tracking-widest text-sm mb-4 font-semibold">Education & Certifications</p>
-                <h2 className="text-5xl md:text-6xl font-bold font-serif italic">Qualifications</h2>
+                <h2 id="qual-title" className="text-5xl md:text-6xl font-bold font-serif italic">Qualifications</h2>
             </div>
 
             <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {qualifications.map((item) => (
-                    <div
+                    <article
                         key={item.id}
                         className="interactable bg-[#111111] p-8 rounded-2xl border border-gray-800 hover:border-gray-500 transition-colors duration-500 group relative overflow-hidden"
                     >
@@ -102,7 +102,7 @@ export default function Qualifications() {
                         <p className="text-gray-400 leading-relaxed text-sm">
                             {item.description}
                         </p>
-                    </div>
+                    </article>
                 ))}
             </div>
         </section>

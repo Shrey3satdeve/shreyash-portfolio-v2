@@ -3,13 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>High Quality Portfolio</title>
+
+    <!-- Primary SEO -->
+    <title>Shreyash Satadeve | AI &amp; App Developer for Mobile &amp; Web Apps</title>
+    <meta name="description" content="Shreyash Satadeve is an AI & app developer who builds AI-powered mobile apps, web apps and MVPs for startups and businesses. View projects and start your project today." />
+    <meta name="author" content="Shreyash Satadeve" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://shreyash-portfolio-v2.vercel.app/" />
+    <meta name="theme-color" content="#000000" />
+    <!-- Paste the Google Search Console HTML-tag verification here if you choose that method:
+    <meta name="google-site-verification" content="YOUR_CODE" /> -->
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shreyash Satadeve" />
+    <meta property="og:title" content="Shreyash Satadeve | AI & App Developer" />
+    <meta property="og:description" content="AI-powered mobile apps, web apps and MVPs for startups and businesses. See my work and start a project." />
+    <meta property="og:url" content="https://shreyash-portfolio-v2.vercel.app/" />
+    <meta property="og:image" content="https://shreyash-portfolio-v2.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shreyash Satadeve, AI & App Developer" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shreyash Satadeve | AI & App Developer" />
+    <meta name="twitter:description" content="AI-powered mobile apps, web apps and MVPs for startups and businesses." />
+    <meta name="twitter:image" content="https://shreyash-portfolio-v2.vercel.app/og-image.jpg" />
+
+    <!-- Structured data: who you are + what you offer -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://shreyash-portfolio-v2.vercel.app/#website",
+          "url": "https://shreyash-portfolio-v2.vercel.app/",
+          "name": "Shreyash Satadeve",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://shreyash-portfolio-v2.vercel.app/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://shreyash-portfolio-v2.vercel.app/#person",
+          "name": "Shreyash Satadeve",
+          "url": "https://shreyash-portfolio-v2.vercel.app/",
+          "image": "https://shreyash-portfolio-v2.vercel.app/og-image.jpg",
+          "jobTitle": "AI & App Developer",
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "VIT Bhopal University" },
+          "knowsAbout": ["App Development", "Artificial Intelligence", "Machine Learning", "React", "Three.js", "UI/UX Prototyping", "Prompt Engineering"],
+          "sameAs": [
+            "https://www.linkedin.com/in/shreyash-satadeve",
+            "https://github.com/Shrey3satdeve",
+            "https://leetcode.com/u/shreysatadeve27/",
+            "https://www.instagram.com/shreyash_satadeve/"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://shreyash-portfolio-v2.vercel.app/#service",
+          "name": "Shreyash Satadeve – AI & App Development",
+          "url": "https://shreyash-portfolio-v2.vercel.app/",
+          "image": "https://shreyash-portfolio-v2.vercel.app/og-image.jpg",
+          "description": "Freelance development of AI-powered mobile apps, web apps, websites and MVPs for startups and businesses.",
+          "founder": { "@id": "https://shreyash-portfolio-v2.vercel.app/#person" },
+          "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+          "areaServed": [{ "@type": "Country", "name": "India" }, "Worldwide"],
+          "knowsAbout": ["Mobile App Development", "AI Integration", "Web Development", "MVP Development"],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile App Development" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Integration" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Apps & Websites" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "MVPs for Startups" } }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Performance: first hero frame + fonts -->
+    <link rel="preload" as="image" href="/frames/s1/001.webp" type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
   </head>
   <body class="bg-black text-white selection:bg-white selection:text-black font-sans">
     <div id="root"></div>
+    <noscript>
+      <h1>Shreyash Satadeve – AI &amp; App Developer</h1>
+      <p>I build AI-powered mobile apps, web apps and MVPs for startups and businesses. Find me on LinkedIn: https://www.linkedin.com/in/shreyash-satadeve</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

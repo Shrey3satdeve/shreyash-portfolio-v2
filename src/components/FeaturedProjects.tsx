@@ -2,35 +2,13 @@ import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import greyadsLogo from '../assets/greyads.png';
-import medzLogo from '../assets/medz.png';
-import skillifyLogo from '../assets/skillify.png';
+import { projects } from '../data/projects';
+import { projectImages } from '../data/projectImages';
+import { linkTo } from '../lib/router';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
-    {
-        id: 1,
-        title: "Medz ecosystem",
-        category: "CTO",
-        image: medzLogo,
-        year: "2024",
-    },
-    {
-        id: 2,
-        title: "Greyads",
-        category: "App Developer",
-        image: greyadsLogo,
-        year: "2023",
-    },
-    {
-        id: 3,
-        title: "Skillify",
-        category: "Web Developer",
-        image: skillifyLogo,
-        year: "2023",
-    }
-];
+
 
 export default function FeaturedProjects() {
     const sectionRef = useRef<HTMLElement>(null);
@@ -77,39 +55,44 @@ export default function FeaturedProjects() {
     }, []);
 
     return (
-        <section ref={sectionRef} id="projects" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30">
+        <section ref={sectionRef} id="projects" aria-labelledby="projects-title" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30">
             <div ref={headerRef} className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-6">
                 <div className="w-full">
                     <p className="text-gray-400 uppercase tracking-widest text-xs md:text-sm mb-4 font-semibold">Selected Work</p>
-                    <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold italic font-serif tracking-tight leading-tight">Featured<br />Projects</h2>
+                    <h2 id="projects-title" className="text-4xl sm:text-5xl md:text-7xl font-bold italic font-serif tracking-tight leading-tight">Featured<br />Projects</h2>
                 </div>
-                <button className="interactable group flex items-center gap-3 text-base md:text-lg border-b border-white pb-1 hover:text-gray-300 transition-colors whitespace-nowrap">
+                <a href="https://github.com/Shrey3satdeve" target="_blank" rel="noopener noreferrer" className="interactable group flex items-center gap-3 text-base md:text-lg border-b border-white pb-1 hover:text-gray-300 transition-colors whitespace-nowrap">
                     View All Work
                     <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </button>
+                </a>
             </div>
 
             <div ref={projectsRef} className="flex flex-col gap-16 md:gap-32">
                 {projects.map((project, index) => (
-                    <div key={project.id} className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-start lg:items-center group interactable cursor-pointer`}>
-                        <div className="w-full lg:w-3/5 overflow-hidden rounded-xl aspect-[4/3] md:aspect-video">
+                    <a key={project.slug} href={`/work/${project.slug}`} onClick={linkTo(`/work/${project.slug}`)} data-cursor="view" aria-label={`${project.title} case study`} className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-start lg:items-center group interactable cursor-pointer`}>
+                        <div data-reveal-img className="w-full lg:w-3/5 overflow-hidden rounded-xl aspect-[4/3] md:aspect-video">
                             <img
-                                src={project.image}
-                                alt={project.title}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                src={projectImages[project.slug]}
+                                alt={`${project.title} logo`}
+                                width={640}
+                                height={640}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover"
                             />
                         </div>
                         <div className="w-full lg:w-2/5 flex flex-col justify-center">
                             <div className="flex justify-between items-center mb-6">
-                                <span className="text-gray-400 tracking-wider text-xs md:text-sm">{project.category}</span>
+                                <span className="text-gray-400 tracking-wider text-xs md:text-sm">{project.role}</span>
                                 <span className="text-gray-500 font-serif italic text-sm">{project.year}</span>
                             </div>
-                            <h3 className="text-3xl md:text-5xl font-bold mb-6 group-hover:text-gray-300 transition-colors leading-tight">{project.title}</h3>
-                            <button className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                            <h3 className="text-3xl md:text-5xl font-bold mb-4 group-hover:text-gray-300 transition-colors leading-tight">{project.title}</h3>
+                            <p className="text-gray-400 text-lg leading-relaxed mb-6">{project.tagline}</p>
+                            <span className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all" aria-hidden="true">
                                 <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6" />
-                            </button>
+                            </span>
                         </div>
-                    </div>
+                    </a>
                 ))}
             </div>
         </section>

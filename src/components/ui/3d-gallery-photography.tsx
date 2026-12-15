@@ -39,6 +39,8 @@ interface InfiniteGalleryProps {
     blurSettings?: BlurSettings;
     className?: string;
     style?: React.CSSProperties;
+    /** Stop the render loop (e.g. while the section is off-screen). */
+    paused?: boolean;
 }
 
 interface PlaneData {
@@ -516,6 +518,7 @@ export default function InfiniteGallery({
     images,
     className = 'h-96 w-full',
     style,
+    paused = false,
     fadeSettings = {
         fadeIn: { start: 0.05, end: 0.25 },
         fadeOut: { start: 0.4, end: 0.43 },
@@ -554,7 +557,10 @@ export default function InfiniteGallery({
         <div className={className} style={style}>
             <Canvas
                 camera={{ position: [0, 0, 0], fov: 55 }}
+                dpr={[1, 1.5]}
+                frameloop={paused ? 'never' : 'always'}
                 gl={{ antialias: true, alpha: true }}
+                aria-hidden="true"
             >
                 <GalleryScene
                     images={images}

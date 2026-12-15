@@ -1,199 +1,233 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import Lenis from "@studio-freight/lenis";
-import "./HeroSection.css"; // We'll move the vanilla CSS here
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { scrollToHash } from "../lib/motion";
+import "./HeroSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/*
+ * Scroll-driven image sequence.
+ * Frames are 1280x720 WebP (120 per scene). They are NOT all requested up-front:
+ *  - frame 1 of scene 1 is preloaded in index.html (first paint),
+ *  - scene 1 loads coarse-to-fine after the page has loaded, so scrubbing works early,
+ *  - scenes 2 and 3 follow in the background,
+ *  - phones / data-saver connections only load every 3rd frame.
+ */
+const FRAME_COUNT = 120;
+const SCENES = [
+    { folder: "s1", sectionId: "#section-1" },
+    { folder: "s2", sectionId: "#section-2" },
+    { folder: "s3", sectionId: "#section-3" },
+];
+const frameUrl = (folder: string, i: number) => `/frames/${folder}/${String(i + 1).padStart(3, "0")}.webp`;
+
 export default function HeroSection() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        // 1. Initialize Lenis
-        const lenis = new Lenis({
-            duration: 1.2,
-            smoothWheel: true,
-            syncTouch: true,
-        });
-
-        lenis.on("scroll", ScrollTrigger.update);
-
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
-        gsap.ticker.lagSmoothing(0, 0);
-
-        // 2. Setup Canvas
         const canvas = canvasRef.current;
-        if (!canvas) return;
-        const context = canvas.getContext("2d");
-        if (!context) return;
+        const context = canvas?.getContext("2d", { alpha: false, desynchronized: true });
+        if (!canvas || !context) return;
 
-        const resizeCanvas = () => {
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = window.innerWidth * dpr;
-            canvas.height = window.innerHeight * dpr;
-            canvas.style.width = window.innerWidth + "px";
-            canvas.style.height = window.innerHeight + "px";
-            context.resetTransform();
-            context.scale(dpr, dpr);
+        const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+        const lite = window.matchMedia("(max-width: 768px)").matches || conn?.saveData === true;
+        const step = lite ? 3 : 1;
+
+        const frames: (HTMLImageElement | null)[][] = SCENES.map(() => new Array(FRAME_COUNT).fill(null));
+        let scene = 0;
+        let frame = 0;
+        let cancelled = false;
+
+        const nearestLoaded = (s: number, f: number) => {
+            const list = frames[s];
+            for (let d = 0; d < FRAME_COUNT; d++) {
+                if (list[f - d]) return list[f - d];
+                if (list[f + d]) return list[f + d];
+            }
+            return null;
+        };
+
+        let lastDrawn: HTMLImageElement | null = null;
+        const draw = (img: HTMLImageElement) => {
+            if (img === lastDrawn) return;
+            lastDrawn = img;
+            const w = canvas.width;
+            const h = canvas.height;
+            // 3% overscan hides the thin dark border baked into the source video
+            const r = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.03;
+            const dw = img.naturalWidth * r;
+            const dh = img.naturalHeight * r;
+            context.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        };
+
+        let rafPending = false;
+        const render = () => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                const img = nearestLoaded(scene, frame);
+                if (img) draw(img);
+            });
+        };
+
+        // The frames are 1280px wide, so a canvas bigger than the CSS size only costs
+        // fill-rate on every scroll frame (a 2x retina canvas is 4x the pixels) for no visible gain.
+        const resize = () => {
+            const scale = Math.min(1, 1600 / window.innerWidth);
+            canvas.width = Math.round(window.innerWidth * scale);
+            canvas.height = Math.round(window.innerHeight * scale);
+            context.imageSmoothingQuality = "high";
+            lastDrawn = null;
             render();
         };
 
-        function drawImageProp(ctx: CanvasRenderingContext2D, img: HTMLImageElement, offsetX = 0.5, offsetY = 0.5) {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            let iw = img.width,
-                ih = img.height,
-                r = Math.min(w / iw, h / ih),
-                nw = iw * r,
-                nh = ih * r,
-                cx, cy, cw, ch, ar = 1;
-
-            if (nw < w) ar = w / nw;
-            if (Math.abs(ar - 1) < 1e-14 && nh < h) ar = h / nh;
-            nw *= ar;
-            nh *= ar;
-
-            cw = iw / (nw / w);
-            ch = ih / (nh / h);
-            cx = (iw - cw) * offsetX;
-            cy = (ih - ch) * offsetY;
-
-            if (cx < 0) cx = 0;
-            if (cy < 0) cy = 0;
-            if (cw > iw) cw = iw;
-            if (ch > ih) ch = ih;
-
-            ctx.clearRect(0, 0, w, h);
-            ctx.drawImage(img, cx, cy, cw, ch, 0, 0, w, h);
-        }
-
-        // 3. Define Sequences
-        const sequences = [
-            { folder: "s1", frameCount: 240, sectionId: "#section-1" },
-            { folder: "s2", frameCount: 240, sectionId: "#section-2" },
-            { folder: "s3", frameCount: 240, sectionId: "#section-3" },
-        ];
-
-        const allImages: HTMLImageElement[][] = [];
-        let currentSeqIndex = 0;
-        let currentFrameIndex = 0;
-
-        const pad = (number: number, length: number) => {
-            let str = "" + number;
-            while (str.length < length) str = "0" + str;
-            return str;
-        };
-
-        sequences.forEach((seq) => {
-            const images: HTMLImageElement[] = [];
-            for (let i = 1; i <= seq.frameCount; i++) {
-                const img = new Image();
-                img.src = `/sequence/${seq.folder}/ezgif-frame-${pad(i, 3)}.jpg`;
-                images.push(img);
+        // ----- loader: a small concurrent queue, coarse-to-fine per scene
+        const queue: [number, number][] = [];
+        SCENES.forEach((_, s) => {
+            const seen = new Set<number>();
+            for (const stride of [24, 12, 6, 3, 1]) {
+                const st = Math.max(stride, step);
+                for (let f = 0; f < FRAME_COUNT; f += st) {
+                    if (f % step !== 0 || seen.has(f)) continue;
+                    seen.add(f);
+                    queue.push([s, f]);
+                }
             }
-            allImages.push(images);
         });
 
-        const render = () => {
-            if (!allImages[currentSeqIndex]) return;
-            const img = allImages[currentSeqIndex][currentFrameIndex];
-            if (img && img.complete) {
-                drawImageProp(context, img);
-            } else if (img) {
-                img.onload = render;
+        const loadOne = (s: number, f: number) =>
+            new Promise<void>((resolve) => {
+                const img = new Image();
+                img.decoding = "async";
+                img.src = frameUrl(SCENES[s].folder, f);
+                const done = () => {
+                    if (!cancelled && img.naturalWidth) {
+                        frames[s][f] = img;
+                        if (s === scene) render();
+                    }
+                    resolve();
+                };
+                img.decode().then(done, done);
+            });
+
+        const pump = async () => {
+            while (queue.length && !cancelled) {
+                const next = queue.shift();
+                if (next) await loadOne(next[0], next[1]);
             }
         };
 
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
+        // first frame right away (it is also preloaded from index.html)
+        loadOne(0, 0);
+        const startBackground = () => {
+            if (cancelled) return;
+            for (let i = 0; i < (lite ? 3 : 6); i++) pump();
+        };
+        if (document.readyState === "complete") setTimeout(startBackground, 300);
+        else window.addEventListener("load", () => setTimeout(startBackground, 300), { once: true });
 
-        if (allImages[0][0].complete) {
-            render();
-        } else {
-            allImages[0][0].onload = render;
-        }
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
 
-        // 4. GSAP Frame Triggers
-        const triggers: ScrollTrigger[] = [];
-
-        sequences.forEach((seq, index) => {
-            const obj = { frame: 0 };
-            const trigger = gsap.to(obj, {
-                frame: seq.frameCount - 1,
-                snap: "frame",
-                ease: "none",
-                scrollTrigger: {
+        const ctx = gsap.context(() => {
+            SCENES.forEach((seq, index) => {
+                ScrollTrigger.create({
                     trigger: seq.sectionId,
                     start: "top top",
                     end: "bottom top",
-                    scrub: 0.5,
-                    onUpdate: () => {
-                        currentSeqIndex = index;
-                        currentFrameIndex = Math.round(obj.frame);
+                    scrub: true,
+                    onUpdate: (self) => {
+                        scene = index;
+                        frame = Math.min(FRAME_COUNT - 1, Math.round(self.progress * (FRAME_COUNT - 1)));
                         render();
                     },
-                },
+                });
+
+                const text = `#text-${index + 1}`;
+                const show = () => gsap.to(text, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out" });
+                const hide = () => gsap.to(text, { autoAlpha: 0, y: -30, duration: 0.6, ease: "power2.in" });
+                ScrollTrigger.create({
+                    trigger: seq.sectionId,
+                    start: "top 60%",
+                    end: "bottom 60%",
+                    onEnter: show,
+                    onEnterBack: show,
+                    onLeave: hide,
+                    onLeaveBack: () => index !== 0 && hide(),
+                });
             });
-            if (trigger.scrollTrigger) triggers.push(trigger.scrollTrigger);
+
+            // Hide the whole fixed hero overlay once the visitor has scrolled past it
+            ScrollTrigger.create({
+                trigger: "#section-3",
+                start: "bottom bottom",
+                onEnter: () => gsap.to(".fixed-text-container", { autoAlpha: 0, duration: 0.3 }),
+                onLeaveBack: () => gsap.to(".fixed-text-container", { autoAlpha: 1, duration: 0.3 }),
+            });
+
+            // Intro reveal of the first headline
+            gsap.from("#text-1 .reveal", { y: 40, autoAlpha: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: 0.2 });
         });
 
-        // 5. GSAP Text Fades
-        gsap.set("#text-1", { opacity: 1 });
-
-        sequences.forEach((seq, index) => {
-            const trigger = ScrollTrigger.create({
-                trigger: seq.sectionId,
-                start: "top 60%",
-                end: "bottom 60%",
-                onEnter: () => gsap.to(`#text-${index + 1}`, { opacity: 1, duration: 1, ease: "power2.out" }),
-                onLeave: () => gsap.to(`#text-${index + 1}`, { opacity: 0, duration: 1, ease: "power2.out" }),
-                onEnterBack: () => gsap.to(`#text-${index + 1}`, { opacity: 1, duration: 1, ease: "power2.out" }),
-                onLeaveBack: () => {
-                    if (index !== 0) gsap.to(`#text-${index + 1}`, { opacity: 0, duration: 1, ease: "power2.out" });
-                },
-            });
-            triggers.push(trigger);
-        });
-
-        // Cleanup
         return () => {
-            window.removeEventListener("resize", resizeCanvas);
-            lenis.destroy();
-            triggers.forEach(t => t.kill());
-            ScrollTrigger.getAll().forEach(t => t.kill());
+            cancelled = true;
+            window.removeEventListener("resize", resize);
+            ctx.revert();
         };
     }, []);
 
+    const go = (hash: string) => (e: React.MouseEvent) => {
+        e.preventDefault();
+        scrollToHash(hash);
+    };
+
     return (
-        <div ref={containerRef} className="hero-container">
-            <div className="canvas-container relative h-[auto]">
-                <canvas ref={canvasRef} id="hero-canvas"></canvas>
+        <header id="home" className="hero-container">
+            <div className="canvas-container">
+                <canvas ref={canvasRef} id="hero-canvas" aria-hidden="true"></canvas>
+                <div className="hero-vignette" aria-hidden="true"></div>
             </div>
 
             <div className="fixed-text-container">
-                <div className="text-container fixed-text" id="text-1">
-                    <h2>Hello!, I am Shreyash</h2>
-                    <p>Welcome to my portfolio. Scroll down to explore my journey and work.</p>
+                <div className="text-container fixed-text is-visible" id="text-1">
+                    <p className="reveal hero-eyebrow">Hello, I am</p>
+                    <h1 className="reveal">Shreyash Satadeve</h1>
+                    <p className="reveal hero-role">AI &amp; App Developer</p>
+                    <p className="reveal">
+                        I design and build AI-powered mobile and web apps for startups and businesses, from first idea to a working product.
+                    </p>
+                    <div className="reveal hero-ctas">
+                        <a href="#contact" onClick={go("#contact")} className="btn-primary interactable">
+                            Start a project <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                        <a href="#projects" onClick={go("#projects")} className="btn-ghost interactable">
+                            See my work
+                        </a>
+                    </div>
                 </div>
                 <div className="text-container fixed-text" id="text-2">
-                    <h2>The Evolution</h2>
-                    <p>Seamlessly transitioning into the next phase of innovation and sophisticated digital design.</p>
+                    <h2>From idea to app</h2>
+                    <p>Clean UI, solid backend logic and the right AI features, shipped quickly and iterated with you.</p>
                 </div>
                 <div className="text-container fixed-text" id="text-3">
-                    <h2>The Future</h2>
-                    <p>Step into tomorrow with unmatched visual fidelity. The experience continues from here.</p>
+                    <h2>Built for what's next</h2>
+                    <p>AI-first products for healthcare, travel and every business that wants to move faster.</p>
                 </div>
             </div>
 
-            <main className="scroll-content">
+            <a href="#projects" onClick={go("#projects")} className="scroll-hint interactable" aria-label="Scroll to projects">
+                <span>Scroll</span>
+                <ArrowDown className="w-4 h-4" />
+            </a>
+
+            <div className="scroll-content" aria-hidden="true">
                 <section className="sequence-section" id="section-1"></section>
                 <section className="sequence-section" id="section-2"></section>
                 <section className="sequence-section" id="section-3"></section>
-            </main>
-        </div>
+            </div>
+        </header>
     );
 }
