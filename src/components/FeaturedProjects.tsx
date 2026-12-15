@@ -15,6 +15,7 @@ const projects = [
         category: "CTO",
         image: medzLogo,
         year: "2024",
+        link: "https://github.com/Shrey3satdeve/Medz",
     },
     {
         id: 2,
@@ -22,6 +23,7 @@ const projects = [
         category: "App Developer",
         image: greyadsLogo,
         year: "2023",
+        link: "https://github.com/Shrey3satdeve/GREYADS",
     },
     {
         id: 3,
@@ -29,6 +31,7 @@ const projects = [
         category: "Web Developer",
         image: skillifyLogo,
         year: "2023",
+        link: "https://github.com/Shrey3satdeve/skillify",
     }
 ];
 
@@ -77,25 +80,29 @@ export default function FeaturedProjects() {
     }, []);
 
     return (
-        <section ref={sectionRef} id="projects" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30">
+        <section ref={sectionRef} id="projects" aria-labelledby="projects-title" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30">
             <div ref={headerRef} className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-6">
                 <div className="w-full">
                     <p className="text-gray-400 uppercase tracking-widest text-xs md:text-sm mb-4 font-semibold">Selected Work</p>
-                    <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold italic font-serif tracking-tight leading-tight">Featured<br />Projects</h2>
+                    <h2 id="projects-title" className="text-4xl sm:text-5xl md:text-7xl font-bold italic font-serif tracking-tight leading-tight">Featured<br />Projects</h2>
                 </div>
-                <button className="interactable group flex items-center gap-3 text-base md:text-lg border-b border-white pb-1 hover:text-gray-300 transition-colors whitespace-nowrap">
+                <a href="https://github.com/Shrey3satdeve" target="_blank" rel="noopener noreferrer" className="interactable group flex items-center gap-3 text-base md:text-lg border-b border-white pb-1 hover:text-gray-300 transition-colors whitespace-nowrap">
                     View All Work
                     <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </button>
+                </a>
             </div>
 
             <div ref={projectsRef} className="flex flex-col gap-16 md:gap-32">
                 {projects.map((project, index) => (
-                    <div key={project.id} className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-start lg:items-center group interactable cursor-pointer`}>
+                    <a key={project.id} href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} (${project.category}) on GitHub`} className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-start lg:items-center group interactable cursor-pointer`}>
                         <div className="w-full lg:w-3/5 overflow-hidden rounded-xl aspect-[4/3] md:aspect-video">
                             <img
                                 src={project.image}
-                                alt={project.title}
+                                alt={`${project.title} logo`}
+                                width={640}
+                                height={640}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                         </div>
@@ -105,11 +112,11 @@ export default function FeaturedProjects() {
                                 <span className="text-gray-500 font-serif italic text-sm">{project.year}</span>
                             </div>
                             <h3 className="text-3xl md:text-5xl font-bold mb-6 group-hover:text-gray-300 transition-colors leading-tight">{project.title}</h3>
-                            <button className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                            <span className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all" aria-hidden="true">
                                 <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6" />
-                            </button>
+                            </span>
                         </div>
-                    </div>
+                    </a>
                 ))}
             </div>
         </section>

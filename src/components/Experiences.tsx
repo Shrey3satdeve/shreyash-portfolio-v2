@@ -70,14 +70,14 @@ export default function Experiences() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30 border-t border-gray-900">
+        <section ref={sectionRef} id="experience" aria-labelledby="exp-title" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30 border-t border-gray-900">
             <div className="flex flex-col lg:flex-row gap-16 md:gap-24">
 
                 <div className="w-full lg:w-1/3 exp-header">
                     <p className="text-gray-400 uppercase tracking-widest text-sm mb-4 font-semibold">Career</p>
-                    <h2 className="text-5xl md:text-7xl font-bold font-serif italic mb-8">Work<br />Experience</h2>
+                    <h2 id="exp-title" className="text-5xl md:text-7xl font-bold font-serif italic mb-8">Work<br />Experience</h2>
                     <p className="text-gray-400 leading-relaxed text-lg max-w-sm">
-                        A timeline of my professional journey, building tools and experiences for millions of users worldwide.
+                        What I'm building now, what I'm researching, and where I'm heading next.
                     </p>
                 </div>
 
@@ -92,7 +92,7 @@ export default function Experiences() {
                             </div>
                             <div className="md:w-3/4">
                                 <h3 className="text-3xl font-bold mb-2 group-hover:text-gray-300 transition-colors">{exp.role}</h3>
-                                <h4 className="text-xl text-gray-400 mb-6 group-hover:text-white transition-colors">{exp.company}</h4>
+                                <p className="text-xl text-gray-400 mb-6 group-hover:text-white transition-colors">{exp.company}</p>
                                 <p className="text-gray-500 leading-relaxed max-w-2xl group-hover:text-gray-400 transition-colors">
                                     {exp.description}
                                 </p>

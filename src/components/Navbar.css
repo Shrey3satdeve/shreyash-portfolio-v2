@@ -33,7 +33,25 @@
 
 .desktop-menu {
     display: flex;
+    align-items: center;
     gap: 2.5rem;
+}
+
+.nav-cta {
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.nav-cta:hover {
+    background: #e5e5e5;
+    transform: translateY(-1px);
 }
 
 .nav-link {

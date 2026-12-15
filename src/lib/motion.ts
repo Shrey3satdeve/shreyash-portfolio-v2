@@ -1,0 +1,38 @@
+import Lenis from "@studio-freight/lenis";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export const prefersReducedMotion = () =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export const isCoarsePointer = () =>
+    typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
+let lenis: Lenis | null = null;
+let tick: ((time: number) => void) | null = null;
+
+/** Starts Lenis smooth scrolling once for the whole page (skipped for reduced-motion users). */
+export function initSmoothScroll() {
+    if (lenis || prefersReducedMotion()) return () => {};
+    lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    tick = (time: number) => lenis?.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    return () => {
+        if (tick) gsap.ticker.remove(tick);
+        lenis?.destroy();
+        lenis = null;
+    };
+}
+
+/** Smoothly scrolls to an in-page anchor such as "#projects". */
+export function scrollToHash(hash: string) {
+    const el = document.querySelector<HTMLElement>(hash);
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: 0 });
+    else el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    history.replaceState(null, "", hash);
+}
