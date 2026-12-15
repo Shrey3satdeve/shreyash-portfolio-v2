@@ -12,9 +12,11 @@ import Services from './components/Services';
 import TechMarquee from './components/TechMarquee';
 import ScrollProgress from './components/ScrollProgress';
 import { initSmoothScroll } from './lib/motion';
+import { initEnhancements } from './lib/enhance';
 
 function App() {
   useEffect(() => initSmoothScroll(), []);
+  useEffect(() => initEnhancements(), []);
 
   return (
     <div className="bg-black text-white selection:bg-white selection:text-black">

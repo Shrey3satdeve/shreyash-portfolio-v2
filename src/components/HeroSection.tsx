@@ -28,7 +28,7 @@ export default function HeroSection() {
 
     useEffect(() => {
         const canvas = canvasRef.current;
-        const context = canvas?.getContext("2d");
+        const context = canvas?.getContext("2d", { alpha: false, desynchronized: true });
         if (!canvas || !context) return;
 
         const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -49,13 +49,16 @@ export default function HeroSection() {
             return null;
         };
 
+        let lastDrawn: HTMLImageElement | null = null;
         const draw = (img: HTMLImageElement) => {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const r = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+            if (img === lastDrawn) return;
+            lastDrawn = img;
+            const w = canvas.width;
+            const h = canvas.height;
+            // 3% overscan hides the thin dark border baked into the source video
+            const r = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.03;
             const dw = img.naturalWidth * r;
             const dh = img.naturalHeight * r;
-            context.clearRect(0, 0, w, h);
             context.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
         };
 
@@ -70,11 +73,14 @@ export default function HeroSection() {
             });
         };
 
+        // The frames are 1280px wide, so a canvas bigger than the CSS size only costs
+        // fill-rate on every scroll frame (a 2x retina canvas is 4x the pixels) for no visible gain.
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = window.innerWidth * dpr;
-            canvas.height = window.innerHeight * dpr;
-            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const scale = Math.min(1, 1600 / window.innerWidth);
+            canvas.width = Math.round(window.innerWidth * scale);
+            canvas.height = Math.round(window.innerHeight * scale);
+            context.imageSmoothingQuality = "high";
+            lastDrawn = null;
             render();
         };
 
@@ -123,7 +129,7 @@ export default function HeroSection() {
         if (document.readyState === "complete") setTimeout(startBackground, 300);
         else window.addEventListener("load", () => setTimeout(startBackground, 300), { once: true });
 
-        window.addEventListener("resize", resize);
+        window.addEventListener("resize", resize, { passive: true });
         resize();
 
         const ctx = gsap.context(() => {
@@ -132,7 +138,7 @@ export default function HeroSection() {
                     trigger: seq.sectionId,
                     start: "top top",
                     end: "bottom top",
-                    scrub: 0.5,
+                    scrub: true,
                     onUpdate: (self) => {
                         scene = index;
                         frame = Math.min(FRAME_COUNT - 1, Math.round(self.progress * (FRAME_COUNT - 1)));

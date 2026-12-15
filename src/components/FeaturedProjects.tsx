@@ -95,7 +95,7 @@ export default function FeaturedProjects() {
             <div ref={projectsRef} className="flex flex-col gap-16 md:gap-32">
                 {projects.map((project, index) => (
                     <a key={project.id} href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} (${project.category}) on GitHub`} className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-start lg:items-center group interactable cursor-pointer`}>
-                        <div className="w-full lg:w-3/5 overflow-hidden rounded-xl aspect-[4/3] md:aspect-video">
+                        <div data-reveal-img className="w-full lg:w-3/5 overflow-hidden rounded-xl aspect-[4/3] md:aspect-video">
                             <img
                                 src={project.image}
                                 alt={`${project.title} logo`}
@@ -103,7 +103,7 @@ export default function FeaturedProjects() {
                                 height={640}
                                 loading="lazy"
                                 decoding="async"
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                className="w-full h-full object-cover"
                             />
                         </div>
                         <div className="w-full lg:w-2/5 flex flex-col justify-center">

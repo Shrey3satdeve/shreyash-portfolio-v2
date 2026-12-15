@@ -55,3 +55,16 @@
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
+
+/* word-by-word heading reveal (see src/lib/enhance.ts) */
+.w-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.w-inner {
+  display: inline-block;
+  will-change: transform;
+}

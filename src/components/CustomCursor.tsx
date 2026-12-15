@@ -35,6 +35,7 @@ export default function CustomCursor() {
                 x: mouseX,
                 y: mouseY,
             });
+            if (!raf) raf = requestAnimationFrame(render);
         };
 
         // Smoothly move the outer circle
@@ -47,11 +48,11 @@ export default function CustomCursor() {
                 y: cursorY,
             });
 
-            raf = requestAnimationFrame(render);
+            // idle when the ring has caught up: no work while the mouse is still
+            raf = Math.abs(mouseX - cursorX) + Math.abs(mouseY - cursorY) > 0.2 ? requestAnimationFrame(render) : 0;
         };
 
         window.addEventListener('mousemove', onMouseMove, { passive: true });
-        raf = requestAnimationFrame(render);
 
         const onMouseOver = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
@@ -89,12 +90,12 @@ export default function CustomCursor() {
             <div
                 ref={cursorRef}
                 aria-hidden="true"
-                className="fixed top-0 left-0 w-8 h-8 border border-white/50 rounded-full pointer-events-none z-[9999] -ml-4 -mt-4 mix-blend-difference"
+                className="fixed top-0 left-0 w-8 h-8 border border-white/60 rounded-full pointer-events-none z-[9999] -ml-4 -mt-4"
             ></div>
             <div
                 ref={cursorDotRef}
                 aria-hidden="true"
-                className="fixed top-0 left-0 w-1.5 h-1.5 bg-white rounded-full pointer-events-none z-[9999] -ml-[3px] -mt-[3px] mix-blend-difference"
+                className="fixed top-0 left-0 w-1.5 h-1.5 bg-white rounded-full pointer-events-none z-[9999] -ml-[3px] -mt-[3px]"
             ></div>
         </>
     );

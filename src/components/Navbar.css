@@ -11,8 +11,8 @@
 
 .navbar.scrolled {
     padding: 1rem 2rem;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(12px);
+    /* solid tint instead of backdrop blur: a blur over the scrubbed canvas re-renders every frame */
+    background: rgba(0, 0, 0, 0.88);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 

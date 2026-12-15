@@ -16,7 +16,9 @@ let tick: ((time: number) => void) | null = null;
 /** Starts Lenis smooth scrolling once for the whole page (skipped for reduced-motion users). */
 export function initSmoothScroll() {
     if (lenis || prefersReducedMotion()) return () => {};
-    lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    // Light, responsive smoothing: a low-inertia lerp feels "attached" to a trackpad
+    // instead of the floaty 1.2s easing (which also lagged behind the scroll-scrubbed hero).
+    lenis = new Lenis({ lerp: 0.18, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1 });
     lenis.on("scroll", ScrollTrigger.update);
     tick = (time: number) => lenis?.raf(time * 1000);
     gsap.ticker.add(tick);

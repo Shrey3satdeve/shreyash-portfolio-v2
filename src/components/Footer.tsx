@@ -1,34 +1,12 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
+import { useRef } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { scrollToHash } from '../lib/motion';
 
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Footer() {
     const footerRef = useRef<HTMLElement>(null);
-    const textRef = useRef<HTMLHeadingElement>(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo(textRef.current,
-                { opacity: 0, y: 100 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 1.5,
-                    ease: "power4.out",
-                    scrollTrigger: {
-                        trigger: footerRef.current,
-                        start: "top 80%",
-                    }
-                }
-            );
-        });
-
-        return () => ctx.revert();
-    }, []);
+    // heading reveal is handled site-wide in src/lib/enhance.ts
 
     const scrollToTop = () => scrollToHash('#home');
 
@@ -36,17 +14,17 @@ export default function Footer() {
         <footer ref={footerRef} id="contact" className="py-24 px-6 md:px-12 lg:px-24 bg-black text-white w-full relative z-30 overflow-hidden rounded-t-[3rem] border-t border-gray-900">
             <div className="flex flex-col items-center justify-center text-center mb-20 md:mb-32">
                 <p className="text-gray-400 tracking-widest uppercase text-sm font-semibold mb-6">Have an idea? Let's build it.</p>
-                <h2 ref={textRef} className="text-6xl sm:text-7xl md:text-[10rem] font-bold tracking-tighter leading-none">
+                <h2 className="text-6xl sm:text-7xl md:text-[10rem] font-bold tracking-tighter leading-none">
                     Let's Talk
                 </h2>
                 <a href="mailto:shreyashsatadeve@gmail.com" className="mt-12 text-lg sm:text-2xl md:text-4xl font-serif italic border-b border-gray-700 pb-2 hover:border-white transition-colors interactable break-all sm:break-normal px-4">
                     shreyashsatadeve@gmail.com
                 </a>
                 <div className="mt-10 flex flex-wrap justify-center gap-4">
-                    <a href="mailto:shreyashsatadeve@gmail.com?subject=Project%20enquiry" className="interactable inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
+                    <a href="mailto:shreyashsatadeve@gmail.com?subject=Project%20enquiry" className="magnetic interactable inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
                         <Mail className="w-4 h-4" aria-hidden="true" /> Email me
                     </a>
-                    <a href="https://www.linkedin.com/in/shreyash-satadeve" target="_blank" rel="noopener noreferrer" className="interactable inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-600 hover:border-white transition-colors">
+                    <a href="https://www.linkedin.com/in/shreyash-satadeve" target="_blank" rel="noopener noreferrer" className="magnetic interactable inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-600 hover:border-white transition-colors">
                         Message on LinkedIn <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                 </div>
