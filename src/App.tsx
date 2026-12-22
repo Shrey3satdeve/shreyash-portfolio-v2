@@ -4,7 +4,6 @@ import CustomCursor from './components/CustomCursor';
 import FeaturedProjects from './components/FeaturedProjects';
 import Qualifications from './components/Qualifications';
 import Experiences from './components/Experiences';
-import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 
@@ -18,7 +17,6 @@ function App() {
       <DemoOne />
       <Qualifications />
       <Experiences />
-      <Testimonials />
       <Footer />
     </div>
   );
