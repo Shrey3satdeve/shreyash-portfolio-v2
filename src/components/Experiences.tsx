@@ -7,24 +7,17 @@ gsap.registerPlugin(ScrollTrigger);
 const experiences = [
     {
         id: 1,
-        role: "AI & App Development Projects",
-        company: "Independent Projects",
-        period: "2024 - Present",
-        description: "Developed multiple prototype applications using modern AI tools and low-code platforms. Designed and tested user interface workflows for service-based mobile applications. Built backend logic and application structure using modern development tools and Git-based workflows. Experimented with AI-assisted coding environments. Technologies: AI Coding Tools, GitHub, App Development Platforms, Prompt Engineering, UI/UX Prototyping.",
+        role: "AIML / Web Development Intern",
+        company: "MPOnline Limited",
+        period: "May - Jul 2026",
+        description: "Developed features for a Student Management System using Python, Flask and SQLite. Implemented create, read, update and delete operations for student records, and built the interface with HTML, CSS and Bootstrap.",
     },
     {
         id: 2,
-        role: "Research Interests",
-        company: "Behavioral Data Science & Applied AI",
-        period: "Ongoing",
-        description: "Interested in studying how human behavior can be analyzed through data to improve digital products and decision-making systems. Exploring applications of AI and ML to understand patterns in user interactions and preferences. Curious about how behavioral insights can influence product design, recommendation systems, and service optimization.",
-    },
-    {
-        id: 3,
-        role: "Future Vision",
-        company: "AI-Driven Innovation in the Travel Industry",
-        period: "Future",
-        description: "Aim to apply artificial intelligence and data-driven systems to improve operational efficiency and customer experience in the tours and travel industry. Interested in building intelligent travel platforms that can provide personalized trip recommendations and automated planning. Long-term goal is to combine technical expertise with real-world business applications.",
+        role: "Web Developer Intern",
+        company: "Prodigy InfoTech",
+        period: "Oct - Nov 2024",
+        description: "Built five responsive web projects, including a weather app, using HTML, CSS, JavaScript and Bootstrap.",
     }
 ];
 
@@ -77,7 +70,7 @@ export default function Experiences() {
                     <p className="text-gray-400 uppercase tracking-widest text-sm mb-4 font-semibold">Career</p>
                     <h2 className="text-5xl md:text-7xl font-bold font-serif italic mb-8">Work<br />Experience</h2>
                     <p className="text-gray-400 leading-relaxed text-lg max-w-sm">
-                        A timeline of my professional journey, building tools and experiences for millions of users worldwide.
+                        My internships in web development and Python.
                     </p>
                 </div>
 
